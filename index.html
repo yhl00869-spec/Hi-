@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#000,#1a0010);
+  font-family:"Arial Rounded MT Bold","Microsoft JhengHei",sans-serif;
+  overflow:hidden;
+}
+.screen{position:absolute;inset:0;background:black;transition:0.5s;z-index:10;}
+.hidden{opacity:0;pointer-events:none;}
+.content{opacity:0;transform:scale(0.9);transition:0.6s;text-align:center;color:white;}
+.content.show{opacity:1;transform:scale(1);} 
+
+.kitty{width:120px;height:110px;margin:0 auto 16px;position:relative;animation:breath 3s ease-in-out infinite;}
+.kitty *{position:absolute;border:2px solid white;opacity:0;animation:draw 0.8s forwards;}
+@keyframes draw{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+.face{width:100%;height:100%;border-radius:50% 50% 45% 45%;animation-delay:0.1s;}
+.ear{width:30px;height:30px;top:-12px;}
+.left{left:8px;transform:rotate(-30deg);border-radius:10px 30px;animation-delay:0.2s;}
+.right{right:8px;transform:rotate(30deg);border-radius:30px 10px;animation-delay:0.3s;}
+.eye{width:6px;height:10px;background:white;border:none;border-radius:50%;top:45px;animation-delay:0.5s;}
+.eye.l{left:32px;} .eye.r{right:32px;}
+.nose{width:10px;height:6px;top:60px;left:50%;transform:translateX(-50%);border-radius:50%;animation-delay:0.6s;}
+.wh{width:28px;height:2px;background:white;border:none;top:60px;animation-delay:0.7s;}
+.wl1{left:-20px;} .wl2{left:-22px;top:68px;} .wr1{right:-20px;} .wr2{right:-22px;top:68px;}
+@keyframes breath{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+
+.text{font-size:26px;font-weight:bold;min-height:32px;}
+.sub{margin-top:8px;color:#aaa;font-size:14px;}
+
+.btn{margin-top:18px;padding:10px 18px;border-radius:999px;border:1px solid white;background:transparent;color:white;cursor:pointer;}
+
+.popup{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:0.3s;}
+.popup.show{opacity:1;pointer-events:auto;}
+.card{background:white;color:black;padding:16px 18px;border-radius:18px;text-align:left;animation:pop 0.4s ease;max-width:260px;}
+.bubble{background:#eee;padding:10px 14px;border-radius:14px;}
+@keyframes pop{from{transform:scale(0.8);}to{transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<div class="screen" id="blackScreen"></div>
+
+<div class="content" id="content">
+
+<div class="kitty">
+  <div class="face"></div>
+  <div class="ear left"></div>
+  <div class="ear right"></div>
+  <div class="eye l"></div>
+  <div class="eye r"></div>
+  <div class="nose"></div>
+  <div class="wh wl1"></div>
+  <div class="wh wl2"></div>
+  <div class="wh wr1"></div>
+  <div class="wh wr2"></div>
+</div>
+
+<div class="text" id="typing"></div>
+<div class="sub">HI 我是 YH</div>
+<button class="btn" onclick="enterExperience()">點開</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="card">
+    <div class="bubble">很高興認識你</div>
+    <div style="margin-top:6px;font-size:12px;color:#666;">from YH</div>
+    <button class="btn" onclick="hidePopup()" style="margin-top:10px;color:black;border-color:black;">關閉</button>
+  </div>
+</div>
+
+<script>
+const text="HI 很高興認識你";
+const typingEl=document.getElementById("typing");
+
+function typeText(i=0){
+  if(i<text.length){
+    typingEl.textContent+=text.charAt(i);
+    setTimeout(()=>typeText(i+1),80);
+  }
+}
+
+setTimeout(()=>{
+  document.getElementById("blackScreen").classList.add("hidden");
+  const content=document.getElementById("content");
+  content.classList.add("show");
+  typeText();
+},500);
+
+function enterExperience(){
+  if(navigator.vibrate) navigator.vibrate(40);
+  if(document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+  showPopup();
+}
+
+function showPopup(){document.getElementById("popup").classList.add("show");}
+function hidePopup(){document.getElementById("popup").classList.remove("show");}
+</script>
+
+</body>
+</html>
